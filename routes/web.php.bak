@@ -1,0 +1,20 @@
+<?php
+
+use Illuminate\Support\Facades\Route;
+
+Route::get('/', function () {
+    return view('welcome');
+});
+
+Route::get('/dashboard', [\App\Http\Controllers\DashboardController::class, 'index'])
+    ->middleware(['auth', 'verified'])
+    ->name('dashboard');
+
+Route::middleware(['auth', 'verified'])->group(function () {
+    Route::get('/student/dashboard', [\App\Http\Controllers\StudentController::class, 'index'])->middleware('role:student')->name('student.dashboard');
+    Route::get('/student/grades', [\App\Http\Controllers\StudentController::class, 'grades'])->middleware('role:student')->name('student.grades');
+    Route::get('/teacher/dashboard', [\App\Http\Controllers\TeacherController::class, 'index'])->middleware('role:teacher')->name('teacher.dashboard');
+    Route::get('/teacher/grades/create', [\App\Http\Controllers\TeacherController::class, 'createGrade'])->middleware('role:teacher')->name('teacher.grades.create');
+    Route::post('/teacher/grades', [\App\Http\Controllers\TeacherController::class, 'storeGrade'])->middleware('role:teacher')->name('teacher.grades.store');
+    Route::get('/parent/dashboard', [\App\Http\Controllers\ParentController::class, 'index'])->middleware('role:parent')->name('parent.dashboard');
+});

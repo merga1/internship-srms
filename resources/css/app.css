@@ -1,0 +1,253 @@
+@import "@fontsource/plus-jakarta-sans/400.css";
+@import "@fontsource/plus-jakarta-sans/500.css";
+@import "@fontsource/plus-jakarta-sans/600.css";
+@import "@fontsource/plus-jakarta-sans/700.css";
+@import "@fontsource/plus-jakarta-sans/800.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+@layer base {
+  :root {
+    /* Sophisticated Palette - Refined Indigo Primary */
+    --background: 226 40% 98%;
+    --foreground: 224 47% 11%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 224 47% 11%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 224 47% 11%;
+
+    /* Premium Deep Indigo Primary (#2d4078) */
+    --primary: 225 45% 32%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 226 30% 96%;
+    --secondary-foreground: 224 47% 11%;
+
+    --muted: 226 30% 96%;
+    --muted-foreground: 220 15% 45%;
+
+    /* Vibrant Accents */
+    --accent: 185 85% 45%;
+    --accent-foreground: 0 0% 100%;
+
+    --success: 158 64% 45%;
+    --success-foreground: 0 0% 100%;
+
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --coral: 12 85% 61%;
+    --coral-foreground: 0 0% 100%;
+
+    --border: 226 30% 92%;
+    --input: 226 30% 92%;
+    --ring: 225 45% 32%;
+
+    --radius: 1.25rem;
+
+    /* Advanced Gradients */
+    --gradient-primary: linear-gradient(135deg, #2d4078 0%, #4a5d9a 100%);
+    --gradient-accent: linear-gradient(135deg, #0ea5e9 0%, #2dd4bf 100%);
+    --gradient-gold: linear-gradient(135deg, #f59e0b 0%, #fbbf24 100%);
+    --gradient-glass: linear-gradient(135deg, rgba(255, 255, 255, 0.7) 0%, rgba(255, 255, 255, 0.4) 100%);
+    --gradient-mesh: radial-gradient(at 0% 0%, rgba(45, 64, 120, 0.08) 0, transparent 50%), 
+                     radial-gradient(at 50% 0%, rgba(14, 165, 233, 0.05) 0, transparent 50%),
+                     radial-gradient(at 100% 0%, rgba(236, 72, 153, 0.05) 0, transparent 50%);
+
+    /* Premium Shadows */
+    --shadow-subtle: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --shadow-card: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --shadow-soft: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    --shadow-float: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    --shadow-glow: 0 0 20px rgba(45, 64, 120, 0.2);
+  }
+
+  .dark {
+    --background: 224 47% 4%;
+    --foreground: 226 40% 98%;
+
+    --card: 224 47% 7%;
+    --card-foreground: 226 40% 98%;
+
+    --popover: 224 47% 7%;
+    --popover-foreground: 226 40% 98%;
+
+    --primary: 225 45% 50%;
+    --primary-foreground: 226 40% 98%;
+
+    --secondary: 224 47% 12%;
+    --secondary-foreground: 226 40% 98%;
+
+    --muted: 224 47% 12%;
+    --muted-foreground: 220 15% 65%;
+
+    --accent: 185 85% 55%;
+    --accent-foreground: 224 47% 4%;
+
+    --border: 224 47% 15%;
+    --input: 224 47% 15%;
+    --ring: 225 45% 50%;
+    
+    --gradient-glass: linear-gradient(135deg, rgba(255, 255, 255, 0.03) 0%, rgba(255, 255, 255, 0.01) 100%);
+    --gradient-mesh: radial-gradient(at 0% 0%, rgba(45, 64, 120, 0.2) 0, transparent 50%), 
+                     radial-gradient(at 50% 0%, rgba(14, 165, 233, 0.1) 0, transparent 50%);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    background-image: var(--gradient-mesh);
+    background-attachment: fixed;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-color: var(--background);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-extrabold tracking-tight text-primary;
+    letter-spacing: -0.02em;
+  }
+
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-muted-foreground/20 rounded-full hover:bg-muted-foreground/40 transition-colors;
+  }
+
+  /* Selection Color */
+  ::selection {
+    background-color: hsl(var(--primary) / 0.15);
+    color: hsl(var(--primary));
+  }
+}
+
+@layer components {
+  /* Premium Cards */
+  .srms-card {
+    @apply bg-card rounded-[2rem] border border-border shadow-card transition-all duration-300;
+  }
+  .srms-card-hover {
+    @apply srms-card hover:shadow-soft hover:-translate-y-1 active:translate-y-0 active:shadow-card;
+  }
+
+  /* Status Badges */
+  .srms-badge {
+    @apply px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest border transition-all duration-200;
+  }
+  .srms-badge-success {
+    @apply srms-badge bg-green-50 text-green-700 border-green-100 dark:bg-green-900/20 dark:text-green-400 dark:border-green-800/30;
+  }
+  .srms-badge-error {
+    @apply srms-badge bg-red-50 text-red-700 border-red-100 dark:bg-red-900/20 dark:text-red-400 dark:border-red-800/30;
+  }
+  .srms-badge-warning {
+    @apply srms-badge bg-orange-50 text-orange-700 border-orange-100 dark:bg-orange-900/20 dark:text-orange-400 dark:border-orange-800/30;
+  }
+  .srms-badge-info {
+    @apply srms-badge bg-indigo-50 text-indigo-700 border-indigo-100 dark:bg-indigo-900/20 dark:text-indigo-400 dark:border-indigo-800/30;
+  }
+
+  /* Progress Bars */
+  .srms-progress-bg {
+    @apply h-3 w-full bg-muted rounded-full border border-border overflow-hidden;
+  }
+  .srms-progress-fill {
+    @apply h-full bg-primary transition-all duration-1000 shadow-sm ease-out;
+  }
+
+  /* Buttons */
+  .srms-btn {
+    @apply inline-flex items-center justify-center px-6 py-3 rounded-2xl font-bold transition-all duration-200 active:scale-95;
+  }
+  .srms-btn-primary {
+    @apply srms-btn bg-primary text-primary-foreground shadow-glow hover:shadow-soft hover:brightness-110;
+  }
+  .srms-btn-secondary {
+    @apply srms-btn bg-secondary text-secondary-foreground hover:bg-muted border border-border;
+  }
+}
+
+@layer utilities {
+  /* Glassmorphism */
+  .glass-surface {
+    background: var(--gradient-glass);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  .glass-card {
+    @apply glass-surface shadow-soft;
+  }
+
+  /* Specialized Glass Labels */
+  .glass-tag {
+    @apply bg-white/20 backdrop-blur-md border border-white/30 text-white rounded-lg px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider;
+  }
+
+  /* Animations */
+  .hover-lift {
+    @apply hover:-translate-y-1 hover:shadow-float active:translate-y-0 transition-all duration-300;
+  }
+
+  .perspective-1000 { perspective: 1000px; }
+
+  @keyframes slideUpFade {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .animate-slide-up {
+    animation: slideUpFade 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  /* Gradients */
+  .bg-mesh { background-image: var(--gradient-mesh); }
+  
+  .text-gradient-primary {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-gradient-gold {
+    background: var(--gradient-gold);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Interaction Glow */
+  .glow-primary:hover {
+    box-shadow: 0 0 25px rgba(45, 64, 120, 0.3);
+  }
+
+  /* Layout Utilities */
+  .mask-fade-bottom {
+    mask-image: linear-gradient(to bottom, black 80%, transparent 100%);
+  }
+}
+
+
