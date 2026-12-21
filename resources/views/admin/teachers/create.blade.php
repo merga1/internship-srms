@@ -105,28 +105,33 @@
                     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
                         <div>
                             <label class="block text-sm font-bold text-gray-500 mb-2" for="email">Email (Login)</label>
-                            <input type="email" name="email" id="email" class="w-full rounded-xl border-gray-200 bg-gray-50/50 focus:border-accent focus:ring-accent h-12 px-4" required>
+                            <input type="email" name="email" id="email" value="{{ old('email') }}" class="w-full rounded-xl border-gray-200 bg-gray-50/50 focus:border-accent focus:ring-accent h-12 px-4" required>
+                            @error('email') <p class="text-red-500 text-xs font-bold mt-1">{{ $message }}</p> @enderror
                         </div>
                         <div>
                             <label class="block text-sm font-bold text-gray-500 mb-2" for="password">Password</label>
                             <input type="password" name="password" id="password" class="w-full rounded-xl border-gray-200 bg-gray-50/50 focus:border-accent focus:ring-accent h-12 px-4" required>
+                            @error('password') <p class="text-red-500 text-xs font-bold mt-1">{{ $message }}</p> @enderror
                         </div>
                         <div>
                             <label class="block text-sm font-bold text-gray-500 mb-2" for="phone">Phone Number</label>
-                            <input type="text" name="phone" id="phone" class="w-full rounded-xl border-gray-200 bg-gray-50/50 focus:border-accent focus:ring-accent h-12 px-4" required>
+                            <input type="text" name="phone" id="phone" value="{{ old('phone') }}" class="w-full rounded-xl border-gray-200 bg-gray-50/50 focus:border-accent focus:ring-accent h-12 px-4" required>
+                            @error('phone') <p class="text-red-500 text-xs font-bold mt-1">{{ $message }}</p> @enderror
                         </div>
                         <div>
                             <label class="block text-sm font-bold text-gray-500 mb-2" for="assigned_class">Assigned Class</label>
-                            <input type="text" name="assigned_class" id="assigned_class" class="w-full rounded-xl border-gray-200 bg-gray-50/50 focus:border-accent focus:ring-accent h-12 px-4" required placeholder="e.g. 10A">
+                            <input type="text" name="assigned_class" id="assigned_class" value="{{ old('assigned_class') }}" class="w-full rounded-xl border-gray-200 bg-gray-50/50 focus:border-accent focus:ring-accent h-12 px-4" required placeholder="e.g. 10A">
+                            @error('assigned_class') <p class="text-red-500 text-xs font-bold mt-1">{{ $message }}</p> @enderror
                         </div>
                         <div>
                             <label class="block text-sm font-bold text-gray-500 mb-2" for="subject_id">Subject</label>
                             <select name="subject_id" id="subject_id" class="w-full rounded-xl border-gray-200 bg-gray-50/50 focus:border-accent focus:ring-accent h-12 px-4" required>
                                 <option value="">Select Subject</option>
                                 @foreach($subjects as $subject)
-                                    <option value="{{ $subject->id }}">{{ $subject->name }}</option>
+                                    <option value="{{ $subject->id }}" {{ old('subject_id') == $subject->id ? 'selected' : '' }}>{{ $subject->name }}</option>
                                 @endforeach
                             </select>
+                            @error('subject_id') <p class="text-red-500 text-xs font-bold mt-1">{{ $message }}</p> @enderror
                         </div>
                     </div>
                 </div>
