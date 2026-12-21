@@ -21,6 +21,7 @@ class LoginRequest extends FormRequest
 
     /**
      * Get the validation rules that apply to the request.
+     * Any frontend-submitted role field is intentionally ignored.
      *
      * @return array<string, \Illuminate\Contracts\Validation\ValidationRule|array<mixed>|string>
      */
@@ -34,6 +35,7 @@ class LoginRequest extends FormRequest
 
     /**
      * Attempt to authenticate the request's credentials.
+     * Role is always resolved from the authenticated database record, never from client input.
      *
      * @throws \Illuminate\Validation\ValidationException
      */
@@ -41,7 +43,8 @@ class LoginRequest extends FormRequest
     {
         $this->ensureIsNotRateLimited();
 
-        if (! Auth::attempt($this->only('email', 'password', 'role'), $this->boolean('remember'))) {
+        // Only verify email and password — NEVER trust a client-supplied role.
+        if (! Auth::attempt($this->only('email', 'password'), $this->boolean('remember'))) {
             RateLimiter::hit($this->throttleKey());
 
             throw ValidationException::withMessages([
@@ -50,6 +53,37 @@ class LoginRequest extends FormRequest
         }
 
         RateLimiter::clear($this->throttleKey());
+
+        $user = Auth::user()?->fresh();
+
+        if (! $user || ! $user->isActive()) {
+            $this->terminateRejectedSession();
+
+            throw ValidationException::withMessages([
+                'email' => 'Your account is inactive or suspended. Please contact an administrator.',
+            ]);
+        }
+
+        if (! $user->hasValidRole() || $user->dashboardRouteName() === null) {
+            $this->terminateRejectedSession();
+
+            throw ValidationException::withMessages([
+                'email' => 'Your account does not have a valid role assigned. Please contact an administrator.',
+            ]);
+        }
+    }
+
+    /**
+     * Immediately clear authentication state if post-credential checks fail.
+     */
+    protected function terminateRejectedSession(): void
+    {
+        Auth::guard('web')->logout();
+
+        if ($this->hasSession()) {
+            $this->session()->invalidate();
+            $this->session()->regenerateToken();
+        }
     }
 
     /**

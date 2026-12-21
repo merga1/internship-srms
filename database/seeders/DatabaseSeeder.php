@@ -48,7 +48,11 @@ class DatabaseSeeder extends Seeder
         ]);
         
         // Create Sample Subject and Exam
-        $subject = \App\Models\Subject::create(['name' => 'Mathematics', 'code' => 'MATH101']);
+        $subject = \App\Models\Subject::create([
+            'name' => 'Mathematics',
+            'code' => 'MATH101',
+            'grade_level' => 'Grade 10',
+        ]);
         \App\Models\Exam::create(['subject_id' => $subject->id, 'name' => 'Midterm', 'date' => now()->addDays(7)]);
     }
 }

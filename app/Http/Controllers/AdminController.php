@@ -15,14 +15,18 @@ class AdminController extends Controller
         $totalTeachers = User::where('role', 'teacher')->count();
         $totalParents = User::where('role', 'parent')->count();
         $totalClasses = Subject::count();
+        $totalGrades = \App\Models\Grade::count();
+        $upcomingExams = \App\Models\Exam::whereDate('date', '>=', now())->count();
+        $activeNotices = \App\Models\Notice::count();
 
-        // Recent Activity (History)
+        // Recent Activity (sorted by real timestamp, not human-readable string)
         $recentUsers = User::latest()->take(5)->get()->map(function($user) {
             return [
                 'type' => 'user',
                 'title' => 'New ' . ucfirst($user->role) . ' registered',
                 'description' => $user->name . ' joined the system.',
                 'time' => $user->created_at->diffForHumans(),
+                'timestamp' => $user->created_at->timestamp,
                 'icon' => 'user-plus',
                 'color' => 'blue'
             ];
@@ -34,12 +38,13 @@ class AdminController extends Controller
                 'title' => 'Notice: ' . $notice->title,
                 'description' => 'Target: ' . ucfirst($notice->target_role),
                 'time' => $notice->created_at->diffForHumans(),
+                'timestamp' => $notice->created_at->timestamp,
                 'icon' => 'bullhorn',
                 'color' => 'orange'
             ];
         });
 
-        $recentActivity = $recentUsers->concat($recentNotices)->sortByDesc('time')->values();
+        $recentActivity = $recentUsers->concat($recentNotices)->sortByDesc('timestamp')->take(6)->values();
 
         // Performance Data (Demo/Aggregated)
         // Average marks per subject
@@ -71,11 +76,14 @@ class AdminController extends Controller
         });
 
         return view('admin.dashboard', compact(
-            'totalStudents', 
-            'totalTeachers', 
-            'totalParents', 
-            'totalClasses', 
-            'recentActivity', 
+            'totalStudents',
+            'totalTeachers',
+            'totalParents',
+            'totalClasses',
+            'totalGrades',
+            'upcomingExams',
+            'activeNotices',
+            'recentActivity',
             'performanceData',
             'registrationTrends'
         ));
@@ -210,12 +218,14 @@ class AdminController extends Controller
 
     public function editTeacher(User $teacher)
     {
+        abort_unless($teacher->role === User::ROLE_TEACHER, 404);
         $subjects = Subject::all();
         return view('admin.teachers.edit', compact('teacher', 'subjects'));
     }
 
     public function updateTeacher(Request $request, User $teacher)
     {
+        abort_unless($teacher->role === User::ROLE_TEACHER, 404);
         $validated = $request->validate([
             'name' => 'required|string|max:255',
             'email' => 'required|string|email|max:255|unique:users,email,' . $teacher->id,
@@ -247,6 +257,7 @@ class AdminController extends Controller
 
     public function deleteTeacher(User $teacher)
     {
+        abort_unless($teacher->role === User::ROLE_TEACHER, 404);
         $teacher->delete();
         return redirect()->route('admin.teachers.index')->with('success', 'Teacher deleted successfully.');
     }
@@ -254,17 +265,19 @@ class AdminController extends Controller
     // Student CRUD
     public function indexStudents()
     {
-        $students = User::where('role', 'student')->latest()->paginate(10);
+        $students = User::where('role', 'student')->with('parents')->latest()->paginate(10);
         return view('admin.students.index', compact('students'));
     }
 
     public function editStudent(User $student)
     {
+        abort_unless($student->role === User::ROLE_STUDENT, 404);
         return view('admin.students.edit', compact('student'));
     }
 
     public function updateStudent(Request $request, User $student)
     {
+        abort_unless($student->role === User::ROLE_STUDENT, 404);
         $validated = $request->validate([
             'name' => 'required|string|max:255',
             'email' => 'required|string|email|max:255|unique:users,email,' . $student->id,
@@ -299,6 +312,7 @@ class AdminController extends Controller
 
     public function deleteStudent(User $student)
     {
+        abort_unless($student->role === User::ROLE_STUDENT, 404);
         $student->delete();
         return redirect()->route('admin.students.index')->with('success', 'Student deleted successfully.');
     }
@@ -306,17 +320,19 @@ class AdminController extends Controller
     // Parent CRUD
     public function indexParents()
     {
-        $parents = User::where('role', 'parent')->latest()->paginate(10);
+        $parents = User::where('role', 'parent')->with('students')->latest()->paginate(10);
         return view('admin.parents.index', compact('parents'));
     }
 
     public function editParent(User $parent)
     {
+        abort_unless($parent->role === User::ROLE_PARENT, 404);
         return view('admin.parents.edit', compact('parent'));
     }
 
     public function updateParent(Request $request, User $parent)
     {
+        abort_unless($parent->role === User::ROLE_PARENT, 404);
         $validated = $request->validate([
             'name' => 'required|string|max:255',
             'email' => 'required|string|email|max:255|unique:users,email,' . $parent->id,
@@ -338,6 +354,7 @@ class AdminController extends Controller
 
     public function deleteParent(User $parent)
     {
+        abort_unless($parent->role === User::ROLE_PARENT, 404);
         $parent->delete();
         return redirect()->route('admin.parents.index')->with('success', 'Parent deleted successfully.');
     }

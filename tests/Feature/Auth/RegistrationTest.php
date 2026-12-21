@@ -26,6 +26,7 @@ class RegistrationTest extends TestCase
         ]);
 
         $this->assertAuthenticated();
-        $response->assertRedirect(route('dashboard', absolute: false));
+        $this->assertSame('student', auth()->user()->role);
+        $response->assertRedirect(route('student.dashboard'));
     }
 }

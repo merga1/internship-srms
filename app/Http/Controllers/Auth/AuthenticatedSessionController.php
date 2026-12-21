@@ -20,7 +20,8 @@ class AuthenticatedSessionController extends Controller
     }
 
     /**
-     * Handle an incoming authentication request.
+     * Handle an incoming authentication request and redirect strictly
+     * to the dashboard matching the user's authoritative database role.
      */
     public function store(LoginRequest $request): RedirectResponse
     {
@@ -28,7 +29,22 @@ class AuthenticatedSessionController extends Controller
 
         $request->session()->regenerate();
 
-        return redirect()->intended(route('dashboard', absolute: false));
+        $user = $request->user();
+        $dashboardRoute = $user?->dashboardRouteName();
+
+        if (! $dashboardRoute) {
+            Auth::guard('web')->logout();
+            $request->session()->invalidate();
+            $request->session()->regenerateToken();
+
+            return redirect()->route('login')->withErrors([
+                'email' => 'Your account does not have a valid role assigned. Please contact an administrator.',
+            ]);
+        }
+
+        // Always send the user to their own authorized dashboard so a stale
+        // url.intended from another role never triggers a misleading 403.
+        return redirect()->route($dashboardRoute);
     }
 
     /**

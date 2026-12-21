@@ -24,6 +24,7 @@ class RegisteredUserController extends Controller
 
     /**
      * Handle an incoming registration request.
+     * Self-registered users are always assigned the least-privileged role (student).
      *
      * @throws \Illuminate\Validation\ValidationException
      */
@@ -39,12 +40,14 @@ class RegisteredUserController extends Controller
             'name' => $request->name,
             'email' => $request->email,
             'password' => Hash::make($request->password),
+            'role' => User::ROLE_STUDENT,
+            'is_active' => true,
         ]);
 
         event(new Registered($user));
 
         Auth::login($user);
 
-        return redirect(route('dashboard', absolute: false));
+        return redirect()->route($user->dashboardRouteName());
     }
 }

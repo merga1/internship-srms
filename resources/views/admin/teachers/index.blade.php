@@ -1,14 +1,12 @@
 <x-admin-layout>
     <div class="space-y-8">
-        <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4">
-            <div>
-                <h1 class="text-2xl sm:text-3xl font-bold text-gray-800 tracking-tight">Teachers Management</h1>
-                <p class="text-sm sm:text-base text-gray-500 mt-1">View and manage all registered teachers.</p>
-            </div>
-            <a href="{{ route('admin.teachers.create') }}" class="inline-flex items-center justify-center px-5 py-3 bg-accent text-white font-bold rounded-xl hover:scale-[1.02] transition-all shadow-lg shadow-accent/20 whitespace-nowrap self-start sm:self-auto">
-                <i class="fas fa-plus mr-2"></i> Register Teacher
-            </a>
-        </div>
+        <x-srms.page-header title="Teachers Management" subtitle="View and manage all registered teachers.">
+            <x-slot:actions>
+                <a href="{{ route('admin.teachers.create') }}" class="inline-flex items-center justify-center px-5 py-3 bg-[#2C387E] text-white font-bold rounded-xl hover:scale-[1.02] transition-all shadow-lg shadow-[#2C387E]/20 whitespace-nowrap">
+                    <i class="fas fa-plus mr-2"></i> Register Teacher
+                </a>
+            </x-slot:actions>
+        </x-srms.page-header>
 
         @if(session('success'))
             <div class="glass-card bg-green-500/10 border-green-500/20 text-green-700 p-4 rounded-2xl flex items-center gap-3">

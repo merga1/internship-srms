@@ -2,24 +2,43 @@
 
 namespace App\Http\Controllers;
 
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class DashboardController extends Controller
 {
-    public function index()
+    /**
+     * Redirect authenticated users to the dashboard matching their DB role.
+     */
+    public function index(Request $request): RedirectResponse
     {
-        $user = auth()->user();
+        $user = $request->user();
 
-        if ($user->role === 'student') {
-            return redirect()->action([\App\Http\Controllers\StudentController::class, 'index']);
-        } elseif ($user->role === 'teacher') {
-            return redirect()->action([\App\Http\Controllers\TeacherController::class, 'index']);
-        } elseif ($user->role === 'parent') {
-            return redirect()->action([\App\Http\Controllers\ParentController::class, 'index']);
-        } elseif ($user->role === 'admin') {
-            return redirect()->action([\App\Http\Controllers\AdminController::class, 'index']);
+        if (! $user) {
+            return redirect()->route('login');
         }
 
-        return view('dashboard');
+        if (! $user->isActive()) {
+            Auth::guard('web')->logout();
+            $request->session()->invalidate();
+            $request->session()->regenerateToken();
+
+            return redirect()->route('login')->withErrors([
+                'email' => 'Your account is inactive or suspended. Please contact an administrator.',
+            ]);
+        }
+
+        $routeName = $user->dashboardRouteName();
+
+        if (! $routeName) {
+            Auth::guard('web')->logout();
+            $request->session()->invalidate();
+            $request->session()->regenerateToken();
+
+            abort(403, 'Your account does not have a valid role assigned.');
+        }
+
+        return redirect()->route($routeName);
     }
 }

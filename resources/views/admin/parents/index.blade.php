@@ -1,11 +1,6 @@
 <x-admin-layout>
     <div class="space-y-8">
-        <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4">
-            <div>
-                <h1 class="text-2xl sm:text-3xl font-bold text-gray-800 tracking-tight">Parents Management</h1>
-                <p class="text-sm sm:text-base text-gray-500 mt-1">View and manage all registered parents/guardians.</p>
-            </div>
-        </div>
+        <x-srms.page-header title="Parents Management" subtitle="View and manage all registered parents/guardians." />
 
         @if(session('success'))
             <div class="glass-card bg-green-500/10 border-green-500/20 text-green-700 p-4 rounded-2xl flex items-center gap-3">

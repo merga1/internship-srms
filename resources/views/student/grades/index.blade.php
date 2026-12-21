@@ -1,81 +1,69 @@
 <x-student-layout>
-    <div class="space-y-8">
-        <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4">
-            <div>
-                <h1 class="text-2xl sm:text-3xl font-black text-gray-800 tracking-tight uppercase">Academic Grades</h1>
-                <p class="text-sm sm:text-base text-gray-500 font-medium mt-1">A detailed record of your performance across all assessments.</p>
-            </div>
-            <div class="flex gap-4 self-start sm:self-auto">
-                <div class="glass-card !py-2.5 !px-5 flex items-center gap-3">
-                    <i class="fas fa-graduation-cap text-accent text-xl"></i>
+    <div class="space-y-6">
+        <x-srms.page-header title="Academic Grades" subtitle="A detailed record of your performance across all assessments.">
+            <x-slot:actions>
+                <div class="srms-surface !py-2.5 !px-4 flex items-center gap-3">
+                    <i class="fas fa-graduation-cap text-[#2C387E] text-lg"></i>
                     <div>
-                        <p class="text-[10px] font-bold text-gray-400 uppercase">Avg. Grade</p>
-                        <p class="text-sm font-black text-gray-800">{{ auth()->user()->grades->avg('marks') ? round(auth()->user()->grades->avg('marks'), 1) . '%' : 'N/A' }}</p>
+                        <p class="text-[10px] font-bold text-slate-400 uppercase">Avg. Grade</p>
+                        <p class="text-sm font-black text-slate-800">{{ auth()->user()->grades->avg('marks') ? round(auth()->user()->grades->avg('marks'), 1) . '%' : 'N/A' }}</p>
                     </div>
                 </div>
-            </div>
-        </div>
+            </x-slot:actions>
+        </x-srms.page-header>
 
-        <div class="glass-card !p-0 overflow-hidden">
-            <div class="overflow-x-auto">
-                <table class="w-full text-left">
-                    <thead>
-                        <tr class="bg-gray-50/50">
-                            <th class="px-4 sm:px-6 lg:px-8 py-4 text-xs font-bold text-gray-400 uppercase tracking-wider whitespace-nowrap">Subject</th>
-                            <th class="px-4 sm:px-6 lg:px-8 py-4 text-xs font-bold text-gray-400 uppercase tracking-wider whitespace-nowrap">Exam Details</th>
-                            <th class="px-4 sm:px-6 lg:px-8 py-4 text-xs font-bold text-gray-400 uppercase tracking-wider text-center whitespace-nowrap">Score</th>
-                            <th class="px-4 sm:px-6 lg:px-8 py-4 text-xs font-bold text-gray-400 uppercase tracking-wider text-center whitespace-nowrap">Result</th>
-                            <th class="px-4 sm:px-6 lg:px-8 py-4 text-xs font-bold text-gray-400 uppercase tracking-wider whitespace-nowrap">Teacher Remarks</th>
-                        </tr>
-                    </thead>
-                    <tbody class="divide-y divide-white/20">
-                        @forelse($grades as $grade)
-                        <tr class="hover:bg-white/30 transition-colors">
-                            <td class="px-4 sm:px-6 lg:px-8 py-4 sm:py-5 whitespace-nowrap">
-                                <div class="flex items-center gap-3">
-                                    <div class="w-10 h-10 shrink-0 rounded-lg bg-accent/5 flex items-center justify-center text-accent">
-                                        <i class="fas fa-book"></i>
-                                    </div>
-                                    <div>
-                                        <div class="font-bold text-gray-800 text-base sm:text-lg">{{ $grade->exam->subject->name }}</div>
-                                        <div class="text-[10px] text-gray-400 font-black uppercase tracking-widest">{{ $grade->exam->subject->code }}</div>
-                                    </div>
-                                </div>
-                            </td>
-                            <td class="px-4 sm:px-6 lg:px-8 py-4 sm:py-5 text-gray-500 font-medium whitespace-nowrap">
-                                <div class="font-bold text-gray-700">{{ $grade->exam->name }}</div>
-                                <div class="text-[10px] mt-1">{{ \Carbon\Carbon::parse($grade->exam->date)->format('M d, Y') }}</div>
-                            </td>
-                            <td class="px-4 sm:px-6 lg:px-8 py-4 sm:py-5 text-center whitespace-nowrap">
-                                <span class="text-xl sm:text-2xl font-black {{ $grade->marks >= 50 ? 'text-gray-800' : 'text-red-600' }}">
-                                    {{ $grade->marks }}%
-                                </span>
-                            </td>
-                            <td class="px-4 sm:px-6 lg:px-8 py-4 sm:py-5 text-center whitespace-nowrap">
-                                <span class="px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider {{ $grade->marks >= 50 ? 'bg-emerald-100 text-emerald-600' : 'bg-red-100 text-red-700' }}">
-                                    {{ $grade->marks >= 50 ? 'Passed' : 'Failed' }}
-                                </span>
-                            </td>
-                            <td class="px-4 sm:px-6 lg:px-8 py-4 sm:py-5 min-w-[180px] max-w-xs">
-                                <p class="text-sm text-gray-500 leading-relaxed font-medium line-clamp-2 hover:line-clamp-none transition-all cursor-pointer" title="{{ $grade->remarks }}">
-                                    {{ $grade->remarks ?: 'No remarks provided.' }}
-                                </p>
-                            </td>
-                        </tr>
-                        @empty
-                        <tr>
-                            <td colspan="5" class="px-6 py-12 sm:py-20 text-center text-gray-400">
-                                <div class="w-16 h-16 sm:w-20 sm:h-20 bg-accent/5 rounded-full flex items-center justify-center mx-auto mb-4 text-accent">
-                                    <i class="fas fa-folder-open text-2xl sm:text-3xl"></i>
-                                </div>
-                                <p class="text-lg font-bold">No Records Found</p>
-                                <p class="text-sm font-medium">Your academic history will appear here once exams are graded.</p>
-                            </td>
-                        </tr>
-                        @endforelse
-                    </tbody>
-                </table>
-            </div>
-        </div>
+        <x-srms.data-card :flush="true">
+            @if($grades->isEmpty())
+                <x-srms.empty-state icon="fa-folder-open" title="No Records Found" description="Your academic history will appear here once exams are graded." />
+            @else
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-sm">
+                        <thead class="bg-slate-50/70 border-b border-slate-100">
+                            <tr>
+                                <th class="px-4 sm:px-6 py-4 text-xs font-bold text-slate-400 uppercase tracking-wider whitespace-nowrap">Subject</th>
+                                <th class="px-4 sm:px-6 py-4 text-xs font-bold text-slate-400 uppercase tracking-wider whitespace-nowrap">Exam Details</th>
+                                <th class="px-4 sm:px-6 py-4 text-xs font-bold text-slate-400 uppercase tracking-wider text-center whitespace-nowrap">Score</th>
+                                <th class="px-4 sm:px-6 py-4 text-xs font-bold text-slate-400 uppercase tracking-wider text-center whitespace-nowrap">Result</th>
+                                <th class="px-4 sm:px-6 py-4 text-xs font-bold text-slate-400 uppercase tracking-wider whitespace-nowrap">Teacher Remarks</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100">
+                            @foreach($grades as $grade)
+                                <tr class="hover:bg-white/60 transition-colors">
+                                    <td class="px-4 sm:px-6 py-4 whitespace-nowrap">
+                                        <div class="flex items-center gap-3">
+                                            <div class="w-10 h-10 shrink-0 rounded-xl bg-indigo-50 flex items-center justify-center text-[#2C387E]">
+                                                <i class="fas fa-book"></i>
+                                            </div>
+                                            <div>
+                                                <div class="font-bold text-slate-800 text-base">{{ $grade->exam->subject->name ?? 'Subject' }}</div>
+                                                <div class="text-[10px] text-slate-400 font-black uppercase tracking-widest">{{ $grade->exam->subject->code ?? '' }}</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-4 sm:px-6 py-4 whitespace-nowrap">
+                                        <div class="font-bold text-slate-700">{{ $grade->exam->name ?? 'Exam' }}</div>
+                                        <div class="text-[11px] text-slate-400 mt-0.5">{{ isset($grade->exam->date) ? \Carbon\Carbon::parse($grade->exam->date)->format('M d, Y') : '' }}</div>
+                                    </td>
+                                    <td class="px-4 sm:px-6 py-4 text-center whitespace-nowrap">
+                                        <span class="text-xl font-black {{ $grade->marks >= 50 ? 'text-slate-800' : 'text-red-600' }}">{{ $grade->marks }}%</span>
+                                    </td>
+                                    <td class="px-4 sm:px-6 py-4 text-center whitespace-nowrap">
+                                        <x-srms.status-badge :variant="$grade->marks >= 50 ? 'success' : 'danger'" size="xs">
+                                            {{ $grade->marks >= 50 ? 'Passed' : 'Failed' }}
+                                        </x-srms.status-badge>
+                                    </td>
+                                    <td class="px-4 sm:px-6 py-4 min-w-[180px] max-w-xs">
+                                        <p class="text-sm text-slate-500 line-clamp-2 hover:line-clamp-none cursor-pointer" title="{{ $grade->remarks }}">
+                                            {{ $grade->remarks ?: 'No remarks provided.' }}
+                                        </p>
+                                    </td>
+                                </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
+                </div>
+            @endif
+        </x-srms.data-card>
     </div>
 </x-student-layout>

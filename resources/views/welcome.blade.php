@@ -65,20 +65,9 @@
                                     <form method="POST" action="{{ route('login') }}" x-data="{ showPassword: false }">
                                         @csrf
 
-                                        <!-- Select User Pill -->
-                                        <div class="pill-input-group">
-                                            <select name="role" aria-label="User role" required>
-                                                <option value="" disabled {{ old('role') ? '' : 'selected' }}>Select User</option>
-                                                <option value="student" {{ old('role') === 'student' ? 'selected' : '' }}>Student</option>
-                                                <option value="teacher" {{ old('role') === 'teacher' ? 'selected' : '' }}>Teacher</option>
-                                                <option value="parent" {{ old('role') === 'parent' ? 'selected' : '' }}>Parent</option>
-                                                <option value="admin" {{ old('role') === 'admin' ? 'selected' : '' }}>Administrator</option>
-                                            </select>
-                                        </div>
-
                                         <!-- Email Pill -->
                                         <div class="pill-input-group">
-                                            <input type="email" name="email" id="email" value="{{ old('email') }}" required autocomplete="username" placeholder="Email">
+                                            <input type="email" name="email" id="email" value="{{ old('email') }}" required autofocus autocomplete="username" placeholder="Email">
                                         </div>
 
                                         <!-- Password Pill -->
@@ -115,57 +104,25 @@
             </section>
 
             <footer class="main-footer">
-                <div class="footer-grid">
-                    <!-- Column 1: Brand & Newsletter -->
-                    <div class="footer-col brand-col">
+                <div class="footer-bar">
+                    <div class="footer-brand">
                         <img src="{{ asset('assets/images/srms-logo.png') }}" class="footer-logo" alt="SRMS Logo">
-                        <div class="newsletter-box">
-                            <input type="email" placeholder="Enter your email" aria-label="Newsletter email" class="newsletter-input">
-                            <button type="button" class="newsletter-btn" aria-label="Subscribe"><i class="fas fa-paper-plane"></i></button>
-                        </div>
+                        <span class="copyright">&copy; {{ date('Y') }} SRMS Academy Portal</span>
                     </div>
 
-                    <!-- Column 2: Sitemap -->
-                    <div class="footer-col">
-                        <h4>Sitemap</h4>
-                        <ul>
-                            <li><a href="#">Home</a></li>
-                            <li><a href="#">About Us</a></li>
-                            <li><a href="#">Features</a></li>
-                            <li><a href="#">Academy Portal</a></li>
-                        </ul>
-                    </div>
+                    <nav class="footer-nav" aria-label="Footer navigation">
+                        <a href="#">About</a>
+                        <a href="#">Features</a>
+                        <a href="#">Privacy</a>
+                        <a href="#">Terms</a>
+                        <a href="mailto:support@srms.academy" class="footer-email">support@srms.academy</a>
+                    </nav>
 
-                    <!-- Column 3: Legal -->
-                    <div class="footer-col">
-                        <h4>Legal</h4>
-                        <ul>
-                            <li><a href="#">Privacy Policy</a></li>
-                            <li><a href="#">Terms of Service</a></li>
-                            <li><a href="#">Cookie Policy</a></li>
-                        </ul>
-                    </div>
-
-                    <!-- Column 4: Contact -->
-                    <div class="footer-col contact-col">
-                        <h4>Contact Info</h4>
-                        <p><i class="fas fa-location-dot"></i> <span>123 Academy Road, New York, NY</span></p>
-                        <p><i class="fas fa-phone"></i> <span>+1 (234) 567-890</span></p>
-                        <p><i class="fas fa-envelope"></i> <span>support@srms.academy</span></p>
-                    </div>
-
-                    <!-- Column 5: Social Media -->
-                    <div class="footer-col social-col">
-                        <h4>Follow Us</h4>
-                        <div class="social-icons">
-                            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-                            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
-                            <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-                            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-                        </div>
-                        <div class="copyright-container">
-                            <p class="copyright">&copy; {{ date('Y') }} SRMS - Student Result Management System</p>
-                        </div>
+                    <div class="social-icons">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
                     </div>
                 </div>
             </footer>
