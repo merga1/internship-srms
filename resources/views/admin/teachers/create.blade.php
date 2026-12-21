@@ -1,11 +1,11 @@
 <x-admin-layout>
     <div class="space-y-8">
-        <div class="flex justify-between items-center">
+        <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3">
             <div>
-                <h1 class="text-3xl font-bold text-gray-800 tracking-tight">Register New Teacher</h1>
-                <p class="text-gray-500 mt-1">Fill in the details to onboard a new faculty member.</p>
+                <h1 class="text-2xl sm:text-3xl font-bold text-gray-800 tracking-tight">Register New Teacher</h1>
+                <p class="text-sm sm:text-base text-gray-500 mt-1">Fill in the details to onboard a new faculty member.</p>
             </div>
-            <a href="{{ route('admin.teachers.index') }}" class="text-gray-400 hover:text-gray-600 font-medium flex items-center gap-2">
+            <a href="{{ route('admin.teachers.index') }}" class="text-gray-500 hover:text-gray-700 font-medium inline-flex items-center gap-2 self-start sm:self-auto whitespace-nowrap">
                 <i class="fas fa-arrow-left"></i> Back to List
             </a>
         </div>
@@ -19,7 +19,7 @@
                     <h3 class="text-xl font-bold text-blue-600 mb-6 flex items-center gap-3">
                         <i class="fas fa-user-circle"></i> Personal Details
                     </h3>
-                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
                         <!-- Name -->
                         <div class="space-y-2">
                             <label class="block text-sm font-bold text-gray-500" for="name">Full Name</label>
@@ -67,7 +67,7 @@
                     <h3 class="text-xl font-bold text-orange-500 mb-6 flex items-center gap-3">
                         <i class="fas fa-briefcase"></i> Professional Background
                     </h3>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
                         <!-- Qualification -->
                         <div class="space-y-2">
                             <label class="block text-sm font-bold text-gray-500" for="qualification">Degree / Qualification</label>
@@ -102,7 +102,7 @@
                     <h3 class="text-xl font-bold text-purple-600 mb-6 flex items-center gap-3">
                         <i class="fas fa-id-card"></i> Account & Assignment
                     </h3>
-                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
                         <div>
                             <label class="block text-sm font-bold text-gray-500 mb-2" for="email">Email (Login)</label>
                             <input type="email" name="email" id="email" class="w-full rounded-xl border-gray-200 bg-gray-50/50 focus:border-accent focus:ring-accent h-12 px-4" required>
@@ -131,9 +131,9 @@
                     </div>
                 </div>
 
-                <div class="flex items-center justify-end gap-4 pt-8 border-t border-gray-100">
-                    <a href="{{ route('admin.teachers.index') }}" class="px-6 py-3 font-bold text-gray-400 hover:text-gray-600 transition-colors">Cancel</a>
-                    <button type="submit" class="px-8 py-3 bg-accent text-white font-bold rounded-xl shadow-lg shadow-accent/20 hover:scale-[1.02] transition-all">
+                <div class="flex flex-wrap items-center justify-end gap-3 sm:gap-4 pt-6 border-t border-gray-100">
+                    <a href="{{ route('admin.teachers.index') }}" class="px-5 py-3 font-bold text-gray-500 hover:text-gray-700 transition-colors">Cancel</a>
+                    <button type="submit" class="px-6 sm:px-8 py-3 bg-accent text-white font-bold rounded-xl shadow-lg shadow-accent/20 hover:scale-[1.02] transition-all">
                         Complete Registration
                     </button>
                 </div>

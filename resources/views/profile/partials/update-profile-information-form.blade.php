@@ -19,15 +19,15 @@
 
         <div>
             <x-input-label for="avatar" :value="__('Profile Image')" />
-            <div class="mt-2 flex items-center gap-4">
+            <div class="mt-2 flex flex-col sm:flex-row sm:items-center gap-4">
                 @if($user->avatar)
-                    <img src="{{ asset('storage/' . $user->avatar) }}" alt="Avatar" class="w-16 h-16 rounded-xl object-cover border border-gray-200">
+                    <img src="{{ asset('storage/' . $user->avatar) }}" alt="Avatar" class="w-16 h-16 shrink-0 rounded-xl object-cover border border-gray-200">
                 @else
-                    <div class="w-16 h-16 rounded-xl bg-gray-100 flex items-center justify-center text-gray-400 border border-dashed border-gray-300">
+                    <div class="w-16 h-16 shrink-0 rounded-xl bg-gray-100 flex items-center justify-center text-gray-400 border border-dashed border-gray-300">
                         <i class="fas fa-user text-2xl"></i>
                     </div>
                 @endif
-                <input id="avatar" name="avatar" type="file" class="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-accent file:text-white hover:file:bg-accent/90" />
+                <input id="avatar" name="avatar" type="file" class="block w-full min-w-0 text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-accent file:text-white hover:file:bg-accent/90" />
             </div>
             <x-input-error class="mt-2" :messages="$errors->get('avatar')" />
         </div>

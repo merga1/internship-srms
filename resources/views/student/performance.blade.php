@@ -1,12 +1,12 @@
 <x-student-layout>
     <div class="space-y-8">
         <div>
-            <h1 class="text-3xl font-black text-gray-800 tracking-tight uppercase">Academic Performance</h1>
-            <p class="text-gray-500 font-medium mt-1">In-depth analysis of your grades and subject-wise progress.</p>
+            <h1 class="text-2xl sm:text-3xl font-black text-gray-800 tracking-tight uppercase">Academic Performance</h1>
+            <p class="text-sm sm:text-base text-gray-500 font-medium mt-1">In-depth analysis of your grades and subject-wise progress.</p>
         </div>
 
         <!-- Summary Cards -->
-        <div class="grid md:grid-cols-3 gap-8">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-8">
             <div class="glass-card stat-card">
                 <div class="stat-icon bg-blue-500/10 text-blue-600">
                     <i class="fas fa-chart-line"></i>
@@ -60,43 +60,43 @@
             </div>
 
             <!-- Full History Feed -->
-            <div class="glass-card p-0 flex flex-col overflow-hidden">
-                <div class="p-8 border-b border-white/20">
-                    <h3 class="text-xl font-bold text-primary">Academic History</h3>
+            <div class="glass-card !p-0 flex flex-col overflow-hidden">
+                <div class="p-5 sm:p-8 border-b border-white/20">
+                    <h3 class="text-lg sm:text-xl font-bold text-primary">Academic History</h3>
                 </div>
                 <div class="flex-1 overflow-auto max-h-[500px] custom-scrollbar">
                     <div class="divide-y divide-white/20">
                         @forelse($grades->sortByDesc('created_at') as $grade)
-                            <div class="p-8 hover:bg-white/30 transition-colors">
-                                <div class="flex justify-between items-start mb-4">
-                                    <div class="flex gap-4">
-                                        <div class="w-12 h-12 rounded-xl bg-accent text-white flex items-center justify-center text-sm font-black shadow-lg">
+                            <div class="p-4 sm:p-6 lg:p-8 hover:bg-white/30 transition-colors">
+                                <div class="flex flex-wrap justify-between items-start gap-3 mb-4">
+                                    <div class="flex gap-3 sm:gap-4 min-w-0">
+                                        <div class="w-11 h-11 sm:w-12 sm:h-12 shrink-0 rounded-xl bg-accent text-white flex items-center justify-center text-sm font-black shadow-lg">
                                             {{ \Carbon\Carbon::parse($grade->exam->date)->format('d') }}
                                         </div>
-                                        <div>
-                                            <h4 class="font-bold text-lg text-gray-800">{{ $grade->exam->subject->name }}</h4>
-                                            <div class="flex items-center gap-2 text-[10px] font-bold text-gray-400 uppercase tracking-widest mt-1">
+                                        <div class="min-w-0">
+                                            <h4 class="font-bold text-base sm:text-lg text-gray-800 break-words">{{ $grade->exam->subject->name }}</h4>
+                                            <div class="flex flex-wrap items-center gap-2 text-[10px] font-bold text-gray-400 uppercase tracking-widest mt-1">
                                                 <span>{{ $grade->exam->name }}</span>
                                                 <span class="w-1 h-1 rounded-full bg-gray-300"></span>
                                                 <span>{{ \Carbon\Carbon::parse($grade->exam->date)->format('M Y') }}</span>
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="text-right">
-                                        <div class="text-2xl font-black {{ $grade->marks >= 50 ? 'text-gray-800' : 'text-red-500' }}">{{ $grade->marks }}%</div>
+                                    <div class="text-right shrink-0 ml-auto">
+                                        <div class="text-xl sm:text-2xl font-black {{ $grade->marks >= 50 ? 'text-gray-800' : 'text-red-500' }}">{{ $grade->marks }}%</div>
                                         <span class="text-[10px] font-bold uppercase tracking-widest {{ $grade->marks >= 50 ? 'text-emerald-500' : 'text-red-500' }}">
                                             {{ $grade->marks >= 50 ? 'Passed' : 'Failed' }}
                                         </span>
                                     </div>
                                 </div>
                                 @if($grade->remarks)
-                                    <div class="p-4 rounded-xl bg-white/40 border border-white/60">
+                                    <div class="p-3 sm:p-4 rounded-xl bg-white/40 border border-white/60">
                                         <p class="text-xs italic text-gray-500 font-medium leading-relaxed">"{{ $grade->remarks }}"</p>
                                     </div>
                                 @endif
                             </div>
                         @empty
-                            <div class="py-20 text-center text-gray-400">
+                            <div class="py-14 sm:py-20 text-center text-gray-400">
                                 <i class="fas fa-history text-3xl mb-4 opacity-20"></i>
                                 <p class="font-bold uppercase tracking-widest">No history yet</p>
                             </div>

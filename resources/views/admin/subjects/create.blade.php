@@ -1,62 +1,58 @@
-<x-app-layout>
-    <div class="p-6 lg:p-8 space-y-8">
-        <div>
-            <h1 class="text-3xl font-bold text-foreground tracking-tight">Add New Subject</h1>
-            <p class="text-muted-foreground mt-1">Register a new subject for a specific grade level.</p>
+<x-admin-layout>
+    <div class="space-y-6 sm:space-y-8">
+        <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3">
+            <div>
+                <h1 class="text-2xl sm:text-3xl font-bold text-gray-800 tracking-tight">Add New Subject</h1>
+                <p class="text-sm sm:text-base text-gray-500 mt-1">Register a new subject for a specific grade level.</p>
+            </div>
+            <a href="{{ route('admin.subjects.index') }}" class="text-gray-500 hover:text-gray-700 font-medium inline-flex items-center gap-2 self-start sm:self-auto whitespace-nowrap">
+                <i class="fas fa-arrow-left"></i> Back to List
+            </a>
         </div>
 
-        <div class="max-w-2xl bg-card text-card-foreground rounded-xl border border-border overflow-hidden shadow-sm">
-            <form action="{{ route('admin.subjects.store') }}" method="POST" class="p-6 space-y-6">
+        <div class="glass-card max-w-2xl">
+            <form action="{{ route('admin.subjects.store') }}" method="POST" class="space-y-6">
                 @csrf
-                
-                <div class="space-y-4">
-                    <!-- Name -->
-                    <div>
-                        <label class="block text-sm font-medium text-muted-foreground mb-1" for="name">Subject Name</label>
-                        <input type="text" name="name" id="name" class="w-full rounded-md border-border shadow-sm focus:border-primary focus:ring-primary h-10 px-3" required placeholder="e.g. Mathematics, Science, English">
-                        @error('name') <p class="text-destructive text-xs mt-1">{{ $message }}</p> @enderror
+
+                <div class="space-y-5">
+                    <div class="space-y-2">
+                        <label class="block text-sm font-bold text-gray-600" for="name">Subject Name</label>
+                        <input type="text" name="name" id="name" value="{{ old('name') }}" class="w-full rounded-xl border-gray-200 bg-gray-50/50 focus:border-accent focus:ring-accent h-11 px-4" required placeholder="e.g. Mathematics, Science, English">
+                        @error('name') <p class="text-red-500 text-xs font-bold mt-1">{{ $message }}</p> @enderror
                     </div>
 
-                    <!-- Code -->
-                    <div>
-                        <label class="block text-sm font-medium text-muted-foreground mb-1" for="code">Subject Code</label>
-                        <input type="text" name="code" id="code" class="w-full rounded-md border-border shadow-sm focus:border-primary focus:ring-primary h-10 px-3" required placeholder="e.g. MATH-101, SCI- elementary">
-                        @error('code') <p class="text-destructive text-xs mt-1">{{ $message }}</p> @enderror
+                    <div class="space-y-2">
+                        <label class="block text-sm font-bold text-gray-600" for="code">Subject Code</label>
+                        <input type="text" name="code" id="code" value="{{ old('code') }}" class="w-full rounded-xl border-gray-200 bg-gray-50/50 focus:border-accent focus:ring-accent h-11 px-4" required placeholder="e.g. MATH-101">
+                        @error('code') <p class="text-red-500 text-xs font-bold mt-1">{{ $message }}</p> @enderror
                     </div>
 
-                    <!-- Grade Level -->
-                    <div>
-                        <label class="block text-sm font-medium text-muted-foreground mb-1" for="grade_level">Grade Level</label>
-                        <select name="grade_level" id="grade_level" class="w-full rounded-md border-border shadow-sm focus:border-primary focus:ring-primary h-10 px-3" required>
+                    <div class="space-y-2">
+                        <label class="block text-sm font-bold text-gray-600" for="grade_level">Grade Level</label>
+                        <select name="grade_level" id="grade_level" class="w-full rounded-xl border-gray-200 bg-gray-50/50 focus:border-accent focus:ring-accent h-11 px-4" required>
                             <option value="">Select Grade</option>
                             <optgroup label="Elementary School">
-                                <option value="Grade 1">Grade 1</option>
-                                <option value="Grade 2">Grade 2</option>
-                                <option value="Grade 3">Grade 3</option>
-                                <option value="Grade 4">Grade 4</option>
-                                <option value="Grade 5">Grade 5</option>
-                                <option value="Grade 6">Grade 6</option>
-                                <option value="Grade 7">Grade 7</option>
-                                <option value="Grade 8">Grade 8</option>
+                                @for($i = 1; $i <= 8; $i++)
+                                    <option value="Grade {{ $i }}" {{ old('grade_level') === "Grade $i" ? 'selected' : '' }}>Grade {{ $i }}</option>
+                                @endfor
                             </optgroup>
                             <optgroup label="High School">
-                                <option value="Grade 9">Grade 9</option>
-                                <option value="Grade 10">Grade 10</option>
-                                <option value="Grade 11">Grade 11</option>
-                                <option value="Grade 12">Grade 12</option>
+                                @for($i = 9; $i <= 12; $i++)
+                                    <option value="Grade {{ $i }}" {{ old('grade_level') === "Grade $i" ? 'selected' : '' }}>Grade {{ $i }}</option>
+                                @endfor
                             </optgroup>
                         </select>
-                        @error('grade_level') <p class="text-destructive text-xs mt-1">{{ $message }}</p> @enderror
+                        @error('grade_level') <p class="text-red-500 text-xs font-bold mt-1">{{ $message }}</p> @enderror
                     </div>
                 </div>
 
-                <div class="flex items-center justify-end gap-3 pt-6 border-t border-border">
-                    <a href="{{ route('admin.subjects.index') }}" class="px-4 py-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">Cancel</a>
-                    <button type="submit" class="inline-flex items-center px-6 py-2 bg-indigo-600 text-white font-bold rounded-lg hover:bg-indigo-700 shadow-lg shadow-indigo-600/20 transition-all active:scale-95">
+                <div class="flex flex-wrap items-center justify-end gap-3 pt-6 border-t border-gray-100">
+                    <a href="{{ route('admin.subjects.index') }}" class="px-5 py-2.5 font-bold text-gray-500 hover:text-gray-700 transition-colors">Cancel</a>
+                    <button type="submit" class="inline-flex items-center px-6 py-3 bg-indigo-600 text-white font-bold rounded-xl hover:bg-indigo-700 shadow-lg shadow-indigo-600/20 transition-all active:scale-95">
                         Create Subject
                     </button>
                 </div>
             </form>
         </div>
     </div>
-</x-app-layout>
+</x-admin-layout>

@@ -5,8 +5,8 @@
         </h2>
     </x-slot>
 
-    <div class="py-12">
-        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
+    <div class="py-6 sm:py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             
             <!-- Welcome Section -->
             <div class="mb-8">
@@ -122,17 +122,17 @@
                         @else
                             <ul class="space-y-3">
                                 @foreach($upcomingExams as $exam)
-                                    <li class="flex items-center justify-between p-3 rounded-lg bg-gray-50 hover:bg-indigo-50 transition border border-gray-100">
-                                        <div class="flex items-center gap-3">
-                                            <div class="p-2 bg-white rounded-md shadow-sm text-indigo-500 font-bold text-xs uppercase w-12 text-center">
+                                    <li class="flex items-center justify-between gap-3 p-3 rounded-lg bg-gray-50 hover:bg-indigo-50 transition border border-gray-100">
+                                        <div class="flex items-center gap-3 min-w-0">
+                                            <div class="p-2 bg-white rounded-md shadow-sm text-indigo-500 font-bold text-xs uppercase w-12 shrink-0 text-center">
                                                 {{ \Carbon\Carbon::parse($exam->date)->format('M d') }}
                                             </div>
-                                            <div>
-                                                <p class="font-semibold text-gray-800">{{ $exam->subject->name }}</p>
-                                                <p class="text-xs text-gray-500">{{ $exam->name }}</p>
+                                            <div class="min-w-0">
+                                                <p class="font-semibold text-gray-800 truncate">{{ $exam->subject->name }}</p>
+                                                <p class="text-xs text-gray-500 truncate">{{ $exam->name }}</p>
                                             </div>
                                         </div>
-                                        <span class="text-xs bg-indigo-100 text-indigo-700 px-2 py-1 rounded font-medium">Coming Soon</span>
+                                        <span class="text-xs bg-indigo-100 text-indigo-700 px-2 py-1 rounded font-medium shrink-0 whitespace-nowrap">Coming Soon</span>
                                     </li>
                                 @endforeach
                             </ul>
@@ -202,19 +202,21 @@
                     @if($performanceData->isEmpty())
                         <div class="text-center text-gray-500 py-10">Not enough data for performance analysis.</div>
                     @else
-                        <div class="relative h-64 flex items-end space-x-4 pl-8 pb-8 border-l border-b border-gray-200">
-                            <!-- Simple CSS Bar Chart -->
-                            @foreach($performanceData as $month => $score)
-                                <div class="relative flex-1 flex flex-col justify-end group">
-                                    <div class="w-full bg-indigo-500 rounded-t-sm hover:bg-indigo-600 transition-all cursor-help relative" 
-                                         style="height: {{ $score }}%;">
-                                         <div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-gray-800 text-white text-xs py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition">
-                                            {{ $score }}%
-                                         </div>
+                        <div class="overflow-x-auto">
+                            <div class="relative h-64 min-w-[280px] flex items-end space-x-2 sm:space-x-4 pl-4 sm:pl-8 pr-2 pb-8 border-l border-b border-gray-200">
+                                <!-- Simple CSS Bar Chart -->
+                                @foreach($performanceData as $month => $score)
+                                    <div class="relative flex-1 flex flex-col justify-end group">
+                                        <div class="w-full bg-indigo-500 rounded-t-sm hover:bg-indigo-600 transition-all cursor-help relative"
+                                             style="height: {{ $score }}%;">
+                                             <div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-gray-800 text-white text-xs py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition">
+                                                {{ $score }}%
+                                             </div>
+                                        </div>
+                                        <div class="absolute -bottom-6 left-1/2 -translate-x-1/2 text-xs text-gray-500">{{ $month }}</div>
                                     </div>
-                                    <div class="absolute -bottom-6 left-1/2 -translate-x-1/2 text-xs text-gray-500">{{ $month }}</div>
-                                </div>
-                            @endforeach
+                                @endforeach
+                            </div>
                         </div>
                     @endif
                 </div>
@@ -228,17 +230,17 @@
                         @else
                             <ul class="space-y-3">
                                 @foreach($upcomingExams as $exam)
-                                    <li class="flex items-center justify-between p-3 rounded-lg bg-gray-50 hover:bg-indigo-50 transition border border-gray-100">
-                                        <div class="flex items-center gap-3">
-                                            <div class="p-2 bg-white rounded-md shadow-sm text-indigo-500 font-bold text-xs uppercase w-12 text-center">
+                                    <li class="flex items-center justify-between gap-3 p-3 rounded-lg bg-gray-50 hover:bg-indigo-50 transition border border-gray-100">
+                                        <div class="flex items-center gap-3 min-w-0">
+                                            <div class="p-2 bg-white rounded-md shadow-sm text-indigo-500 font-bold text-xs uppercase w-12 shrink-0 text-center">
                                                 {{ \Carbon\Carbon::parse($exam->date)->format('M d') }}
                                             </div>
-                                            <div>
-                                                <p class="font-semibold text-gray-800">{{ $exam->subject->name }}</p>
-                                                <p class="text-xs text-gray-500">{{ $exam->name }}</p>
+                                            <div class="min-w-0">
+                                                <p class="font-semibold text-gray-800 truncate">{{ $exam->subject->name }}</p>
+                                                <p class="text-xs text-gray-500 truncate">{{ $exam->name }}</p>
                                             </div>
                                         </div>
-                                        <span class="text-xs bg-indigo-100 text-indigo-700 px-2 py-1 rounded font-medium">Upcoming</span>
+                                        <span class="text-xs bg-indigo-100 text-indigo-700 px-2 py-1 rounded font-medium shrink-0 whitespace-nowrap">Upcoming</span>
                                     </li>
                                 @endforeach
                             </ul>

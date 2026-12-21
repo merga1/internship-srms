@@ -5,16 +5,16 @@
         </h2>
     </x-slot>
 
-    <div class="py-12" x-data="{ activeTab: 'overview' }">
-        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
-            
+    <div class="py-6 sm:py-12" x-data="{ activeTab: 'overview' }">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
             <!-- Header Section -->
             <div class="mb-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                 <div>
                     <h1 class="text-2xl lg:text-3xl font-bold text-foreground">Welcome, {{ auth()->user()->name }}!</h1>
                     <p class="text-muted-foreground mt-1">Manage your classes and students</p>
                 </div>
-                <div class="flex gap-3">
+                <div class="flex flex-wrap gap-3">
                     <a href="#" class="inline-flex items-center justify-center px-4 py-2 border border-input bg-background hover:bg-muted text-foreground text-sm font-medium rounded-lg transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2">
                         <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
                         Schedule Exam
@@ -84,7 +84,7 @@
 
             <!-- Tabs -->
             <div class="space-y-6">
-                 <div class="inline-flex h-10 items-center justify-center rounded-lg bg-muted p-1 text-muted-foreground">
+                 <div class="inline-flex max-w-full overflow-x-auto h-10 items-center justify-start rounded-lg bg-muted p-1 text-muted-foreground">
                     <button @click="activeTab = 'overview'" :class="{ 'bg-background text-foreground shadow-sm': activeTab === 'overview' }" class="inline-flex items-center justify-center whitespace-nowrap rounded-md px-3 py-1.5 text-sm font-medium ring-offset-background transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50">Overview</button>
                     <button @click="activeTab = 'classes'" :class="{ 'bg-background text-foreground shadow-sm': activeTab === 'classes' }" class="inline-flex items-center justify-center whitespace-nowrap rounded-md px-3 py-1.5 text-sm font-medium ring-offset-background transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50">Manage Classes</button>
                     <button @click="activeTab = 'parents'" :class="{ 'bg-background text-foreground shadow-sm': activeTab === 'parents' }" class="inline-flex items-center justify-center whitespace-nowrap rounded-md px-3 py-1.5 text-sm font-medium ring-offset-background transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50">Parent Links</button>
@@ -100,17 +100,17 @@
                             </div>
                             <div class="p-4 space-y-3">
                                 @foreach($upcomingClasses as $cls)
-                                    <div class="flex items-center gap-4 p-4 rounded-xl bg-muted/50 hover:bg-muted transition-colors">
-                                        <div class="w-12 h-12 rounded-xl bg-coral/10 text-coral flex items-center justify-center">
+                                    <div class="flex items-center gap-3 sm:gap-4 p-3 sm:p-4 rounded-xl bg-muted/50 hover:bg-muted transition-colors">
+                                        <div class="w-11 h-11 sm:w-12 sm:h-12 shrink-0 rounded-xl bg-coral/10 text-coral flex items-center justify-center">
                                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
                                         </div>
-                                        <div class="flex-1">
-                                            <h4 class="font-medium">
+                                        <div class="flex-1 min-w-0">
+                                            <h4 class="font-medium truncate">
                                                 {{ $cls['class'] }} - {{ $cls['subject'] }}
                                             </h4>
                                             <p class="text-sm text-muted-foreground">{{ $cls['room'] }}</p>
                                         </div>
-                                        <span class="text-sm font-medium text-coral">{{ $cls['time'] }}</span>
+                                        <span class="text-xs sm:text-sm font-medium text-coral shrink-0 whitespace-nowrap">{{ $cls['time'] }}</span>
                                     </div>
                                 @endforeach
                             </div>
@@ -152,9 +152,10 @@
                     </div>
 
                     <!-- Performance Chart (Mock) -->
-                    <div class="bg-card text-card-foreground rounded-2xl border border-border shadow-sm p-6">
+                    <div class="bg-card text-card-foreground rounded-2xl border border-border shadow-sm p-4 sm:p-6">
                         <h3 class="text-lg font-semibold mb-6">Class Performance Trend</h3>
-                        <div class="relative h-64 flex items-end space-x-6 pl-8 pb-8 border-l border-b border-border">
+                        <div class="overflow-x-auto">
+                            <div class="relative h-64 min-w-[280px] flex items-end space-x-2 sm:space-x-6 pl-4 sm:pl-8 pr-2 pb-8 border-l border-b border-border">
                             @foreach($classPerformance as $data)
                                 <div class="relative flex-1 flex flex-col justify-end group">
                                     <div class="w-full bg-accent rounded-t-sm hover:bg-accent/80 transition-all relative" 
@@ -166,6 +167,7 @@
                                     <div class="absolute -bottom-6 left-1/2 -translate-x-1/2 text-xs text-muted-foreground">{{ $data['month'] }}</div>
                                 </div>
                             @endforeach
+                            </div>
                         </div>
                     </div>
                 </div>
